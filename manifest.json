@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "豆包WebSocket音频下载器",
+  "version": "1.0",
+  "description": "Capture and download audio from Doubao via WebSocket",
+  "permissions": [
+    "debugger",
+    "storage",
+    "downloads",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "https://www.doubao.com/*"
+  ],
+  "action": {
+    "default_title": "豆包WebSocket音频下载器",
+    "default_icon": "logo-icon-white-bg.png"
+  },
+  "side_panel": {
+    "default_path": "popup.html"
+  },
+  "icons": {
+    "16": "logo-icon-white-bg.png",
+    "48": "logo-icon-white-bg.png",
+    "128": "logo-icon-white-bg.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

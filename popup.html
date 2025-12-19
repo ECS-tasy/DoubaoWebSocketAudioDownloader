@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      /* width: 300px; Remove fixed width for sidebar */
+      padding: 15px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f9f9f9;
+      min-width: 250px;
+    }
+    h2 {
+      margin-top: 0;
+      color: #333;
+      font-size: 18px;
+      text-align: center;
+    }
+    .status-box {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      padding: 10px;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+    .status-text {
+      font-weight: bold;
+      color: #666;
+    }
+    .status-active {
+      color: #28a745;
+    }
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    button {
+      padding: 10px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+    #btn-start {
+      background-color: #007bff;
+      color: white;
+    }
+    #btn-start:hover {
+      background-color: #0056b3;
+    }
+    #btn-start:disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+    #btn-stop {
+      background-color: #dc3545;
+      color: white;
+    }
+    #btn-stop:hover {
+      background-color: #a71d2a;
+    }
+    #btn-stop:disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+    .options {
+      margin-top: 15px;
+      border-top: 1px solid #eee;
+      padding-top: 10px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      color: #555;
+      font-size: 14px;
+    }
+    select {
+      width: 100%;
+      padding: 5px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+    .info {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #888;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h2>豆包WebSocket音频下载器</h2>
+  
+  <div class="status-box">
+    Status: <span id="status" class="status-text">Ready</span>
+    <div id="byte-count" style="font-size: 12px; margin-top: 5px; color: #888;">Captured: 0 KB</div>
+  </div>
+
+  <div class="controls">
+    <button id="btn-start">Start Listening</button>
+    <button id="btn-stop" disabled>Stop & Save</button>
+  </div>
+
+  <div class="options">
+    <label for="format">Save Format:</label>
+    <select id="format">
+      <option value="aac" selected>AAC (Default, Raw)</option>
+      <option value="wav">WAV (Transcoded)</option>
+      <option value="mp3">MP3 (Transcoded)</option>
+      <option value="bin">BIN (Raw Dump)</option>
+    </select>
+  </div>
+
+  <div class="info">
+    1. Click "Start Listening"<br>
+    2. Play audio on Doubao<br>
+    3. Click "Stop & Save" to download
+  </div>
+
+  <script src="wav-encoder.js"></script>
+  <script src="lame.min.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
